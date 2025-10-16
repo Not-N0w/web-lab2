@@ -1,0 +1,52 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%!
+    public String formatCell(String content, int maxLength, int maxVisible, int minEnd) {
+        if (content == null) return "";
+        if (content.length() > maxLength) {
+            String start = content.substring(0, Math.min(maxVisible, content.length()));
+            String end = content.substring(Math.max(content.length() - minEnd, 0));
+            return start + "..." + end;
+        }
+        return content;
+    }
+
+    public String formatCell(String content) {
+        return formatCell(content, 7, 5, 2);
+    }
+%>
+
+<div class="history-table-outer">
+    <table class="history-table" id="hits-table">
+    <tr class="head">
+        <th>X</th>
+        <th>Y</th>
+        <th>R</th>
+        <th>Hit?</th>
+        <th>Execution time</th>
+        <th>Current time</th>
+    </tr>
+        <%
+            if(hits != null) {
+            for (Hit hit : hits) {
+                String isHitText = hit.isHit() ? "Yes" : "No";
+        %>
+        <tr>
+            <td title="<%= hit.getX() %>"><%= formatCell(String.valueOf(hit.getX())) %></td>
+            <td title="<%= hit.getY() %>"><%= formatCell(String.valueOf(hit.getY())) %></td>
+            <td title="<%= hit.getR() %>"><%= formatCell(String.valueOf(hit.getR())) %></td>
+            <td title="<%= isHitText %>"><%= isHitText %></td>
+            <td title="<%= hit.getExecutionTime() %>"><%= hit.getExecutionTime() %></td>
+            <td title="<%= hit.getCurrentTime() %>"><%= hit.getCurrentTime() %></td>
+        </tr>
+        <%
+                }
+            }
+        %>
+    </table>
+    <button id="clear-button" title="Clear hits history">
+    </button>
+    <div class="check-point">
+        <input type="checkbox" id="radius-checkbox" title="Show hits only with current radius"></input>
+        <label for="radius-checkbox">R</label>
+    </div>
+</div>

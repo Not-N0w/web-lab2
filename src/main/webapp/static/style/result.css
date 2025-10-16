@@ -1,0 +1,85 @@
+
+.result-outer #clear-button {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    width: 60px;
+    height: 30px;
+
+    background: var(--color-darker);
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: 0.2s ease-in-out;
+}
+
+
+.result-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    overflow: hidden;
+    background-color: var(--color-darker);
+    border-radius: 10px 0 10px 10px  ;
+}
+
+
+.result-table th {
+    height: 20px;
+    font-weight: 600;
+    font-size: 15px;
+    width: 33.33%;
+    color: var(--color-light);
+}
+
+.result-table td {
+    color: var(--color-light);
+    font-weight: 300;
+    font-size: 15px;
+    text-align: center;
+}
+
+
+.result-table tr {
+    background-color: var(--color-darker);
+    transition: 0.1s ease-in-out;
+    width: 33.33%;
+    height: 40px;
+}
+.result-table tr:hover {
+    background-color: color-mix(in hsl, var(--color-dark), #ffffff 10%);
+    cursor: pointer;
+}
+.result-table .head {
+    border-bottom: 2px solid var(--color-bright-red);
+}
+.result-table .head:hover {
+    background-color: transparent;
+    cursor: default;
+}
+
+#back-button {
+    width: 100%;
+    height: 30px;
+    border: 1px solid var(--color-bright-red);
+    background-color: transparent;
+    color: var(--color-bright-red);
+    font-family: inherit;
+    font-size: 15px;
+    transition: 0.2s ease-in-out;
+}
+
+#back-button:hover {
+    background-color: var(--color-bright-red);
+    color: var(--color-light);
+    cursor: pointer;
+}
+
+.result-outer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

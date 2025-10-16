@@ -1,0 +1,11 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+
+
+<div id="dialog-window" class="hidden">
+    <div class="content">
+        <h1 id="dialog-window-type">ERROR</h1>
+        <p id="dialog-window-text">ERROR</p>
+        <button id="got-it" onClick="hideDialog()">Got it!</button>
+    </div>
+</div>
+<div class="blocker"></div>

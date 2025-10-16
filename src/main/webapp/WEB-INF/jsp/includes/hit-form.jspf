@@ -1,0 +1,66 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+
+<div class="hit-from-wrapper">
+    <form id="hit-form">
+        <h2>HIT</h2>
+        <div class="form-content-wrapper">
+            <div class="input-block">
+                <div class="input-wrapper">
+                    <label for="x-select">X:</label>
+                    <div>
+                        <select id="x-select">
+                            <option value="-2">-2</option>
+                            <option value="-1.5">-1.5</option>
+                            <option value="-1">-1</option>
+                            <option value="-0.5">-0.5</option>
+                            <option value="0" selected>0</option>
+                            <option value="0.5">0.5</option>
+                            <option value="1">1</option>
+                            <option value="1.5">1.5</option>
+                            <option value="2">2</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <label for="y-input">Y:</label>
+                    <div>
+                        <input type="text" placeholder="-3...3" id="y-input" value="0" step="0.1" autocomplete="off">
+                    </div>
+                </div>
+                <div class="input-wrapper">
+                    <div>R:
+                        <span id="r-value">
+                            -
+                        </span>
+                    </div>
+                    <div class="buttons-line">
+                        <div class="check-point">
+                            <label for="r-input-1">1</label>
+                            <input type="button" id="r-input-1" value="1" name="r-button">
+                        </div>
+                        <div class="check-point">
+                            <label for="r-input-2">2</label>
+                            <input type="button" id="r-input-2" value="2" name="r-button">
+                        </div>
+                        <div class="check-point">
+                            <label for="r-input-3">3</label>
+                            <input type="button" id="r-input-3" value="3" name="r-button">
+                        </div>
+                        <div class="check-point">
+                            <label for="r-input-4">4</label>
+                            <input type="button" id="r-input-4" value="4" name="r-button">
+                        </div>
+                        <div class="check-point">
+                            <label for="r-input-5">5</label>
+                            <input type="button" id="r-input-5" value="5" name="r-button">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="input-wrapper">
+                <input type="submit" value="HIT!" id="hit-button">
+            </div>
+        </div>
+
+    </form>
+</div>
