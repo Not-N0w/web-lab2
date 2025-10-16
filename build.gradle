@@ -14,12 +14,8 @@ ext {
     junitVersion = '5.11.0'
 }
 
-sourceCompatibility = '23'
-targetCompatibility = '23'
-
-tasks.withType(JavaCompile) {
-    options.encoding = 'UTF-8'
-}
+sourceCompatibility = '17'
+targetCompatibility = '17'
 
 dependencies {
     compileOnly('jakarta.servlet:jakarta.servlet-api:6.1.0')

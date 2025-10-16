@@ -67,7 +67,7 @@ public class AreaCheckServlet extends HttpServlet {
 
         @SuppressWarnings("unchecked")
         List<Hit> hits = (List<Hit>) getServletContext().getAttribute("hits");
-        hits.addFirst(hit);
+        hits.add(0, hit);
         getServletContext().setAttribute("hits", hits);
 
         String accept = request.getHeader("Accept");
