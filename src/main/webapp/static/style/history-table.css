@@ -1,0 +1,132 @@
+
+.history-table-outer {
+    position: relative;
+}
+.history-table-outer #clear-button {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    width: 60px;
+    height: 30px;
+
+    background: var(--color-darker);
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: 0.2s ease-in-out;
+}
+
+.history-table-outer #clear-button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 20px;
+    aspect-ratio: 1/1;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9IiNmZmZmZmYiPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0xMSAzaDV2MUgwVjNoNVYxYTEgMSAwIDAgMSAxLTFoNGExIDEgMCAwIDEgMSAxem0tNy4wNTYgOEg3djFINC4xbC4zOTIgMi41MTljLjA0Mi4yNjkuMjU0LjQ1OC40OTMuNDU4aDYuMDNjLjIzOSAwIC40NTEtLjE4OS40OTMtLjQ1OGwxLjQ5OC05LjU3NkgxNGwtMS41MDQgOS43M2MtLjExNi43NDctLjc0IDEuMzA0LTEuNDgxIDEuMzA0aC02LjAzYy0uNzQxIDAtMS4zNjUtLjU1Ny0xLjQ4MS0xLjMwNGwtMS41MTEtOS43M0g5VjUuOTVIMy4xNTdMMy40NzYgOEg4djFIMy42MzJ6TTYgM2g0VjFINnoiLz48L3N2Zz4=');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transform: translate(-50%, -50%);
+}
+
+.history-table-outer #clear-button:hover {
+    top: -40px;
+    height: 40px;
+}
+
+
+.history-table-outer .check-point {
+    position: absolute;
+    top: -30px;
+    right: 60px;
+    width: 60px;
+    height: 30px;
+
+    background-color: var(--color-darker);
+    border-radius: 10px 10px 0 0 ;
+    cursor: pointer;
+    outline: none;
+    border: none;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition: 0.2s ease-in-out;
+}
+.history-table-outer .check-point label {
+    display: block;
+    height: min-content;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    font-size: 140%;
+}
+
+.history-table-outer .check-point>input[type="checkbox"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.history-table-outer .check-point:hover {
+    top: -40px;
+    height: 40px;
+}
+
+.history-table-outer .check-point:has(> input[type="checkbox"]:checked) {
+    background-color: var(--color-bright-red);
+}
+
+
+
+
+
+.history-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    overflow: hidden;
+    background-color: var(--color-darker);
+    border-radius: 10px 0 10px 10px  ;
+}
+
+
+.history-table th {
+    height: 20px;
+    font-weight: 600;
+    font-size: 20px;
+    width: 33.33%;
+    color: var(--color-light);
+}
+
+.history-table td {
+    color: var(--color-light);
+    font-weight: 300;
+    font-size: 15px;
+    text-align: center;
+}
+
+
+.history-table tr {
+    background-color: var(--color-darker);
+    transition: 0.1s ease-in-out;
+    width: 33.33%;
+    height: 40px;
+}
+.history-table tr:hover {
+    background-color: color-mix(in hsl, var(--color-dark), #ffffff 10%);
+    cursor: pointer;
+}
+.history-table .head {
+    border-bottom: 2px solid var(--color-bright-red);
+}
+.history-table .head:hover {
+    background-color: transparent;
+    cursor: default;
+}
