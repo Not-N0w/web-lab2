@@ -34,9 +34,9 @@
             const globalX = null;
             const globalR = <%= hit.getR() %>;
             const hits = [{
-                x: <%= hit.getX() %>,
-                y: <%= hit.getY() %>,
-                r: <%= hit.getR() %>,
+                x: "<%= hit.getX().toPlainString() %>",
+                y: "<%= hit.getY().toPlainString() %>",
+                r: "<%= hit.getR().toPlainString() %>",
                 isHit: <%= hit.isHit() %>,
                 executionTime: <%= hit.getExecutionTime() %>,
                 currenTime: "<%= hit.getCurrentTime() %>"

@@ -52,9 +52,9 @@
                 Hit h = hits.get(i);
         %>
         {
-            x: <%= h.getX() %>,
-            y: <%= h.getY() %>,
-            r: <%= h.getR() %>,
+            x: "<%= h.getX().toPlainString() %>",
+            y: "<%= h.getY().toPlainString() %>",
+            r: "<%= h.getR().toPlainString() %>",
             isHit: <%= h.isHit() %>,
             executionTime: "<%= h.getExecutionTime() %>",
             currentTime: "<%= h.getCurrentTime() %>"

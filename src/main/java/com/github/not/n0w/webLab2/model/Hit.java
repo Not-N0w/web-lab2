@@ -20,10 +20,10 @@ public class Hit {
     @Override
     public String toString() {
         return "{" +
-                "\"x\": " + x +
-                ", \"y\": " + y +
-                ", \"r\": " + r +
-                ", \"isHit\": " + isHit +
+                "\"x\": \"" + x.toPlainString() +
+                "\", \"y\": \"" + y.toPlainString() +
+                "\", \"r\": \"" + r.toPlainString() +
+                "\", \"isHit\": " + isHit +
                 ", \"executionTime\": " + executionTime +
                 ", \"currentTime\": \"" + currentTime + "\"" +
                 "}";

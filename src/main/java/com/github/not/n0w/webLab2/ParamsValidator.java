@@ -42,5 +42,4 @@ public class ParamsValidator {
             throw new IllegalArgumentException("Invalid value of y: '" + y + "'");
         }
     }
-
 }

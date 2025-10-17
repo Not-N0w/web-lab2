@@ -1,44 +1,13 @@
+<%@ taglib prefix="tags" tagdir="/WEB-INF/tags" %>
 <%@ page import="com.github.not.n0w.webLab2.model.Hit" %>
+<%@ page import="java.util.List" %>
 <%@ page contentType="text/html; charset=UTF-8" %>
 
-<%!
-    public String formatCell(String content, int maxLength, int maxVisible, int minEnd) {
-        if (content == null) return "";
-        if (content.length() > maxLength) {
-            String start = content.substring(0, Math.min(maxVisible, content.length()));
-            String end = content.substring(Math.max(content.length() - minEnd, 0));
-            return start + "..." + end;
-        }
-        return content;
-    }
-
-    public String formatCell(String content) {
-        return formatCell(content, 7, 5, 2);
-    }
-%>
 <%
     Hit hit = (Hit) request.getAttribute("hit");
 %>
 <h1>RESULT</h1>
 <div class="result-outer">
-    <table class="result-table">
-        <tr class="head">
-            <th>X</th>
-            <th>Y</th>
-            <th>R</th>
-            <th>Hit?</th>
-            <th>Execution time</th>
-            <th>Current time</th>
-        </tr>
-        <tr>
-            <% String isHitText = hit.isHit() ? "Yes" : "No"; %>
-            <td title="<%= hit.getX() %>"><%= formatCell(String.valueOf(hit.getX())) %></td>
-            <td title="<%= hit.getY() %>"><%= formatCell(String.valueOf(hit.getY())) %></td>
-            <td title="<%= hit.getR() %>"><%= formatCell(String.valueOf(hit.getR())) %></td>
-            <td title="<%= isHitText %>"><%= isHitText %></td>
-            <td title="<%= hit.getExecutionTime() %>"><%= hit.getExecutionTime() %></td>
-            <td title="<%= hit.getCurrentTime() %>"><%= hit.getCurrentTime() %></td>
-        </tr>
-    </table>
+    <tags:historyTable inHits="<%= List.of(hit) %>"/>
     <button id="back-button">Back</button>
 </div>

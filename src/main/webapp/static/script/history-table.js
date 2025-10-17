@@ -23,14 +23,16 @@ function clearTable() {
 }
 
 function updateHitsTable(diff) {
+    console.log(diff);
     clearTable();
     diff.forEach(hit => {
         if(isFixedR && hit.r != globalR) return;
         const row = hitsTable.insertRow(1);
 
-        row.insertCell(0).appendChild(formatCell(hit.x.toString()));
-        row.insertCell(1).appendChild(formatCell(hit.y.toString()));
-        row.insertCell(2).appendChild(formatCell(hit.r.toString()));
+        row.insertCell(0).appendChild(formatCell(hit.x));
+        row.insertCell(1).appendChild(formatCell(hit.y));
+        row.insertCell(2).appendChild(formatCell(hit.r));
+
 
         const hitCell = row.insertCell(3);
         hitCell.textContent = hit.isHit ? "Yes" : "No";

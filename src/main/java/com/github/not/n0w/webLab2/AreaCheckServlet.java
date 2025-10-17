@@ -39,7 +39,11 @@ public class AreaCheckServlet extends HttpServlet {
         float executionTime = (LocalDateTime.now().getNano() - startTime) / 1000000f;
         return new Hit(x,y,r, isHit, executionTime,formattedTime);
     }
-
+    private void dropError(String message, HttpServletResponse response) throws IOException {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().print(message);
+    }
     private void processAJAXRequest(HttpServletRequest request, HttpServletResponse response, Hit hit) throws IOException {
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
@@ -47,7 +51,13 @@ public class AreaCheckServlet extends HttpServlet {
     }
 
     private void processRegularRequest(HttpServletRequest request, HttpServletResponse response, Hit hit) throws ServletException, IOException {
-        ParamsValidator.strictValidate(hit.getX(), hit.getY(), hit.getR());
+        try {
+            ParamsValidator.strictValidate(hit.getX(), hit.getY(), hit.getR());
+        }
+        catch (Exception e) {
+            dropError(e.getMessage(), response);
+            return;
+        }
         request.setAttribute("hit", hit);
         request.getRequestDispatcher("/hit-page.jsp").forward(request, response);
     }

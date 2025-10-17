@@ -67,7 +67,7 @@ function drawAxis() {
     ctx.strokeStyle = color_light;
     ctx.lineWidth = 1;
     ctx.fillStyle = color_light;
-    ctx.font = `${letterHeight}px serif`;
+    ctx.font = `${letterHeight}px "Courier New", Courier, monospace`;
 
     ctx.beginPath();
     drawLine(0, canvasHeight / 2, canvasWidth, canvasHeight / 2);
@@ -144,10 +144,10 @@ function drawHistory() {
     if(hits==null) return;
 
     for(var i = 0; i < hits.length; ++i) {
-        if(hits[i].r !== globalR) continue;
+        if(Number(hits[i].r) !== globalR) continue;
 
-        const y = canvasHeight / 2 - (localR / globalR * hits[i].y);
-        const x = (localR / globalR * hits[i].x) + canvasWidth / 2;
+        const y = canvasHeight / 2 - (localR / globalR * Number(hits[i].y));
+        const x = (localR / globalR * Number(hits[i].x)) + canvasWidth / 2;
         
         ctx.beginPath();
         ctx.arc(x, y, 3, 0, Math.PI * 2);
