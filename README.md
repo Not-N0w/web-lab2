@@ -17,4 +17,6 @@ Java, Jakarta Servlets, JSP, HTML, CSS, JavaScript, WildFly.
 
 ## Screenshot
 
-![Application](img/screenshot.png)
+![Application-main-page](img/screenshot1.png)
+
+![Application-result-page](img/screenshot2.png)
